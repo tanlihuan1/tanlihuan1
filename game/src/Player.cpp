@@ -4,7 +4,8 @@
 
 Player::Player() : expToNextLevel(100), effectiveHp(100), effectiveAttack(10),
                    effectiveDefense(0), effectiveCritRate(0.05f), effectiveCritDamage(1.5f),
-                   effectiveAttackSpeed(1.0f), effectiveDodge(0.0f) {
+                   effectiveAttackSpeed(1.0f), effectiveDodge(0.0f),
+                   characterClass(CharacterClass::WARRIOR), classSelected(false) {
     recalculateStats();
 }
 
@@ -46,6 +47,14 @@ void Player::recalculateStats() {
     effectiveAttackSpeed = attributes.attackSpeed;
     effectiveDodge = attributes.dodge;
     
+    // Apply class bonuses
+    ClassSystem::getInstance().applyClassBonus(
+        characterClass, level,
+        effectiveHp, effectiveAttack, effectiveDefense,
+        effectiveCritRate, effectiveCritDamage,
+        effectiveDodge, effectiveAttackSpeed
+    );
+    
     // Add equipment bonuses
     for (const auto& [slot, eq] : equipment) {
         for (const auto& stat : eq.stats) {
@@ -65,6 +74,27 @@ void Player::recalculateStats() {
                 effectiveDodge += stat.value / 100.0f;
             }
         }
+    }
+    
+    // Apply talent bonuses
+    if (classSelected) {
+        float hpF = effectiveHp;
+        float attackF = effectiveAttack;
+        float defenseF = effectiveDefense;
+        float expF = static_cast<float>(exp);
+        float goldF = static_cast<float>(gold);
+        TalentSystem::getInstance().applyTalentBonuses(
+            TalentSystem::getInstance().getTalentTree(characterClass),
+            hpF, attackF, defenseF,
+            effectiveCritRate, effectiveCritDamage,
+            effectiveDodge, effectiveAttackSpeed,
+            expF, goldF
+        );
+        effectiveHp = static_cast<int>(hpF);
+        effectiveAttack = static_cast<int>(attackF);
+        effectiveDefense = static_cast<int>(defenseF);
+        exp = static_cast<int>(expF);
+        gold = static_cast<int>(goldF);
     }
     
     // Cap crit rate at 100%

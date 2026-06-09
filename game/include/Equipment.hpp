@@ -4,6 +4,7 @@
 #include <vector>
 #include <map>
 #include <random>
+#include <SFML/Graphics/Color.hpp>
 
 enum class EquipmentSlot {
     WEAPON_MAIN,

@@ -4,6 +4,8 @@
 #include <vector>
 #include <map>
 #include "Equipment.hpp"
+#include "ClassSystem.hpp"
+#include "TalentSystem.hpp"
 
 struct Attributes {
     int hp = 100;
@@ -42,6 +44,10 @@ public:
     int gems = 0;
     int souls = 0;
     
+    // Character class
+    CharacterClass characterClass;
+    bool classSelected;
+    
     Attributes attributes;
     std::map<EquipmentSlot, Equipment> equipment;
     std::vector<Skill> skills;
@@ -73,9 +79,11 @@ public:
     // Reset for new run
     void reset();
     
+    // Recalculate stats (public for save system)
+    void recalculateStats();
+    
 private:
     int calculateExpForLevel(int level) const;
-    void recalculateStats();
     
     // Cached effective stats
     int effectiveHp;

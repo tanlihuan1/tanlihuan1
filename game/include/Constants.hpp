@@ -9,7 +9,7 @@ namespace Window {
 }
 
 // Game settings
-namespace Game {
+namespace GameSettings {
     constexpr int BASE_ROOMS_PER_FLOOR = 5;
     constexpr int BOSS_FLOOR_INTERVAL = 10;
 }

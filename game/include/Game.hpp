@@ -5,9 +5,15 @@
 #include "Player.hpp"
 #include "Monster.hpp"
 #include "BattleSystem.hpp"
+#include "Shop.hpp"
+#include "Skills.hpp"
+#include "SaveSystem.hpp"
+#include "ClassSystem.hpp"
+#include "TalentSystem.hpp"
 
 enum class GameState {
     MENU,
+    CLASS_SELECT,
     PLAYING,
     BATTLE,
     SHOP,
@@ -31,6 +37,7 @@ private:
     GameState state;
     Player player;
     BattleSystem battleSystem;
+    Shop shop;
     
     // Random number generation
     std::random_device rd;
@@ -58,9 +65,16 @@ private:
     void enterBattle();
     void handleBattleResult(const BattleResult& result);
     void showGameOver();
+    void enterShop();
+    void exitShop();
+    void saveGame();
+    void loadGame();
+    void selectClass();
+    void renderClassSelection();
     
     // UI rendering
     void renderUI();
     void renderBattleUI();
     void renderMenu();
+    void renderShop();
 };
